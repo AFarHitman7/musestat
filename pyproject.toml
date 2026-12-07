@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "musestat"
+version = "1.0.0"
+description = "Source-agnostic, local-first listening analytics"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110,<0.116",
+  "uvicorn[standard]>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+musestat = "musestat.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+musestat = ["schema.sql"]

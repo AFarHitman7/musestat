@@ -1,0 +1,77 @@
+# MuseStat configuration.
+# Copy to %LOCALAPPDATA%\MuseStat\config.toml (Windows) or
+# ~/.local/share/musestat/config.toml (Linux/macOS).
+#
+# Every source is a plugin. Add only the sources you actually use.
+# Do not feed the same device through two sources (for example MBXHub and a
+# ListenBrainz scrobbler for the same laptop) or its plays will be counted twice.
+
+[general]
+timezone = "Asia/Kolkata"
+
+[[sources]]
+id = "musicbee"
+type = "mbxhub"
+label = "MusicBee"
+color = "#131312"
+[sources.options]
+base_url = "http://127.0.0.1:8080"
+recent_days = 365
+
+[[sources]]
+id = "navidrome"
+type = "navidrome_db"
+label = "Navidrome"
+color = "#d4472b"
+[sources.options]
+db_path = "C:/path/to/navidrome.db"
+user = ""                    # empty = account with the most scrobbles
+
+# Any player that scrobbles to ListenBrainz. Works without a token for public
+# listens; add a token for private history.
+# [[sources]]
+# id = "listenbrainz"
+# type = "listenbrainz"
+# label = "Phone"
+# color = "#2f5fd0"
+# [sources.options]
+# user = "your-listenbrainz-user"
+# token = ""
+# max_pages = 10
+
+# Any player that scrobbles to Last.fm.
+# [[sources]]
+# id = "lastfm"
+# type = "lastfm"
+# label = "Last.fm"
+# color = "#207a61"
+# [sources.options]
+# user = "your-lastfm-user"
+# api_key = "your-api-key"
+# pages = 10
+
+# A CSV export from any system. Required columns: played_at, title, artist.
+# Optional: album, album_artist, duration_s, genre, mbid, source_id.
+# [[sources]]
+# id = "archive"
+# type = "csv"
+# label = "Archive"
+# color = "#6f4bb5"
+# [sources.options]
+# path = "C:/Users/you/music-history.csv"
+# delimiter = ","
+# encoding = "utf-8-sig"
+
+[server]
+host = "127.0.0.1"
+port = 8765
+
+[publish]
+directory = ""        # empty = <data dir>/publish
+remote = ""
+branch = "main"
+include_recent_days = 30
+include_recent_plays = 20
+
+[compare]
+lastfm_api_key = ""
