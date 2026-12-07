@@ -115,7 +115,8 @@ musestat status               # per-source coverage and last sync
 musestat daily                # sync + build + publish
 musestat publish --dry-run    # preview the static snapshot
 musestat publish              # build/commit/push
-musestat compare --text "Artist - Track"$'\n'"Artist - Track"
+musestat compare --file playlist.txt
+musestat compare --text "Artist - Track"   # one per line in a quoted block
 musestat compare --url "https://listenbrainz.org/user/name/"
 musestat backup --keep 14
 musestat install-task         # Windows Task Scheduler
