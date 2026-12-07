@@ -166,9 +166,9 @@ The schema is created idempotently on first connection. Source imports never
 delete history when a library loses a track. Identity overrides are stored in
 `overrides`; insert one manually if a track is split across two rows.
 
-## 8. GitHub Pages
+## 8. GitHub Pages (optional)
 
-The snapshot repo is public and Pages is enabled:
+If you enable Pages for the snapshot repository, the URL looks like:
 
 <https://YOUR_USER.github.io/YOUR_SNAPSHOT_REPO/>
 
